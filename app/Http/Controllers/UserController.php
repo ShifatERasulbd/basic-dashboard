@@ -1,0 +1,100 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
+class UserController extends Controller
+{
+    private function attachWarehouses(array $userData): array
+    {
+        $userData['warehouses'] = [];
+        $userData['warehouse'] = null;
+
+        return $userData;
+    }
+
+    public function index(): JsonResponse
+    {
+        $users = User::query()->orderBy('id')->get();
+
+        $result = $users->map(fn (User $user) => $this->attachWarehouses($user->toArray()));
+
+        return response()->json($result);
+    }
+
+    public function me(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $userData = $this->attachWarehouses($user->toArray());
+
+        return response()->json($userData);
+    }
+
+    public function store(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name'            => ['required', 'string', 'max:100'],
+            'email'           => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'password'        => ['required', 'string', 'min:6', 'same:c_password'],
+            'c_password'      => ['required', 'string', 'min:6'],
+        ]);
+
+        unset($validated['c_password']);
+
+        $user = User::query()->create($validated);
+
+        $userData = $this->attachWarehouses($user->toArray());
+
+        return response()->json($userData, 201);
+    }
+
+    public function show(User $user): JsonResponse
+    {
+        $userData = $this->attachWarehouses($user->toArray());
+
+        return response()->json($userData);
+    }
+
+    public function update(Request $request, User $user): JsonResponse
+    {
+        $actor = $request->user();
+
+        if ((int) $actor->id !== (int) $user->id) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
+        $validated = $request->validate([
+            'name'            => ['required', 'string', 'max:100'],
+            'email'           => [
+                'required', 'string', 'email', 'max:255',
+                Rule::unique('users', 'email')->ignore($user->id),
+            ],
+            'password'   => ['nullable', 'string', 'min:6', 'same:c_password'],
+            'c_password' => ['nullable', 'string', 'min:6'],
+        ]);
+
+        unset($validated['c_password']);
+
+        if (empty($validated['password'])) {
+            unset($validated['password']);
+        }
+
+        $user->update($validated);
+
+        $fresh = $user->fresh();
+        $userData = $this->attachWarehouses($fresh->toArray());
+
+        return response()->json($userData);
+    }
+
+    public function destroy(User $user): JsonResponse
+    {
+        $user->delete();
+
+        return response()->json(['message' => 'User deleted']);
+    }
+}
