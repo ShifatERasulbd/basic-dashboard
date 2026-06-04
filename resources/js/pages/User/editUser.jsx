@@ -9,7 +9,9 @@ import { fetchUser, updateUser } from './api';
 
 const initialForm = {
     name: '',
+    company_name: '',
     email: '',
+    phone_number: '',
     password: '',
     c_password: '',
 };
@@ -44,7 +46,9 @@ export default function EditUser() {
                 if (!ignore) {
                     setForm({
                         name: user?.name || '',
+                        company_name: user?.company_name || '',
                         email: user?.email || '',
+                        phone_number: user?.phone_number || '',
                         password: '',
                         c_password: '',
                     });
@@ -93,7 +97,9 @@ export default function EditUser() {
         try {
             const payload = {
                 name: form.name.trim(),
+                company_name: form.company_name.trim(),
                 email: form.email.trim(),
+                phone_number: form.phone_number.trim(),
                 password: form.password,
                 c_password: form.c_password,
             };

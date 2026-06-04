@@ -24,7 +24,6 @@ export default function AddForm({
 
             <form onSubmit={onSubmit}>
                 <CardContent className="space-y-6 pt-6">
-                    {/* Name & Email & Password */}
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <div className="space-y-2">
                             <Label htmlFor="user-name">User Name</Label>
@@ -39,6 +38,18 @@ export default function AddForm({
                         </div>
 
                         <div className="space-y-2">
+                            <Label htmlFor="user-company-name">Company Name</Label>
+                            <Input
+                                id="user-company-name"
+                                name="company_name"
+                                value={form.company_name || ''}
+                                onChange={onChange}
+                                placeholder="e.g. Acme Inc."
+                            />
+                            {errors.company_name && <p className="text-xs text-destructive">{errors.company_name[0]}</p>}
+                        </div>
+
+                        <div className="space-y-2">
                             <Label htmlFor="user-email">Email</Label>
                             <Input
                                 id="user-email"
@@ -49,6 +60,19 @@ export default function AddForm({
                                 placeholder="e.g. john@example.com"
                             />
                             {errors.email && <p className="text-xs text-destructive">{errors.email[0]}</p>}
+                        </div>
+
+                        <div className="space-y-2">
+                            <Label htmlFor="user-phone-number">Phone Number</Label>
+                            <Input
+                                id="user-phone-number"
+                                name="phone_number"
+                                type="text"
+                                value={form.phone_number || ''}
+                                onChange={onChange}
+                                placeholder="+1 555 123 4567"
+                            />
+                            {errors.phone_number && <p className="text-xs text-destructive">{errors.phone_number[0]}</p>}
                         </div>
 
                         <div className="space-y-2">

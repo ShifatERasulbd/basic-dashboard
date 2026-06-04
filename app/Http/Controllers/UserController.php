@@ -19,9 +19,9 @@ class UserController extends Controller
 
     public function index(): JsonResponse
     {
-        $users = User::query()->orderBy('id')->get();
+        $result = User::query()->orderBy('id')->get();
 
-        $result = $users->map(fn (User $user) => $this->attachWarehouses($user->toArray()));
+      
 
         return response()->json($result);
     }
@@ -38,6 +38,8 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             'name'            => ['required', 'string', 'max:100'],
+            'company_name'    => ['required', 'string', 'max:255'],
+            'phone_number'    => ['required', 'string', 'max:30'],
             'email'           => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password'        => ['required', 'string', 'min:6', 'same:c_password'],
             'c_password'      => ['required', 'string', 'min:6'],
@@ -69,10 +71,12 @@ class UserController extends Controller
 
         $validated = $request->validate([
             'name'            => ['required', 'string', 'max:100'],
+            'company_name'    => ['required', 'string', 'max:255'],
             'email'           => [
                 'required', 'string', 'email', 'max:255',
                 Rule::unique('users', 'email')->ignore($user->id),
             ],
+            'phone_number'    => ['required', 'string', 'max:30'],
             'password'   => ['nullable', 'string', 'min:6', 'same:c_password'],
             'c_password' => ['nullable', 'string', 'min:6'],
         ]);

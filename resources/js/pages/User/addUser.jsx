@@ -9,6 +9,8 @@ import { createUser } from './api';
 
 const initialForm = {
     name: '',
+    company_name: '',
+    phone_number: '',
     email: '',
     password: '',
     c_password: '',
@@ -23,6 +25,14 @@ function validateForm(form) {
 
     if (!form.email.trim()) {
         errors.email = ['The email field is required.'];
+    }
+
+    if (!form.company_name.trim()) {
+        errors.company_name = ['The company name field is required.'];
+    }
+
+    if (!form.phone_number.trim()) {
+        errors.phone_number = ['The phone number field is required.'];
     }
 
     if (!form.password) {
@@ -79,6 +89,8 @@ export default function AddUser() {
         try {
             await createUser({
                 name: form.name.trim(),
+                company_name: form.company_name.trim(),
+                phone_number: form.phone_number.trim(),
                 email: form.email.trim(),
                 password: form.password,
                 c_password: form.c_password,
