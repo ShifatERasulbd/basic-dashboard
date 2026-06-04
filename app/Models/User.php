@@ -19,6 +19,7 @@ class User extends Authenticatable
         'name',
         'company_name',
         'phone_number',
+        'avatar',
         'email',
         'google_id',
         'password',

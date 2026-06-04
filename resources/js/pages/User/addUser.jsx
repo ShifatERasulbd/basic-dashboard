@@ -11,6 +11,8 @@ const initialForm = {
     name: '',
     company_name: '',
     phone_number: '',
+    avatar: null,
+    avatar_preview: '',
     email: '',
     password: '',
     c_password: '',
@@ -62,8 +64,14 @@ export default function AddUser() {
     }, [setPageTitle]);
 
     const handleChange = (event) => {
-        const { name, value } = event.target;
-        setForm((previous) => ({ ...previous, [name]: value }));
+        const { name, value, files } = event.target;
+        if (name === 'avatar') {
+            const file = files?.[0] || null;
+            const preview = file ? URL.createObjectURL(file) : '';
+            setForm((previous) => ({ ...previous, avatar: file, avatar_preview: preview }));
+        } else {
+            setForm((previous) => ({ ...previous, [name]: value }));
+        }
         setErrors((previous) => {
             if (!previous[name]) return previous;
             const next = { ...previous };
@@ -91,6 +99,7 @@ export default function AddUser() {
                 name: form.name.trim(),
                 company_name: form.company_name.trim(),
                 phone_number: form.phone_number.trim(),
+                avatar: form.avatar,
                 email: form.email.trim(),
                 password: form.password,
                 c_password: form.c_password,
@@ -123,6 +132,7 @@ export default function AddUser() {
                     onCancel={() => navigate('/users')}
                     isSubmitting={isSubmitting}
                     errors={errors}
+                    avatarPreview={form.avatar_preview}
                 />
             </div>
         </div>

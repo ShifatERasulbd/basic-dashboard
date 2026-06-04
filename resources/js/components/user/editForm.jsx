@@ -11,6 +11,7 @@ export default function EditForm({
     onCancel,
     isSubmitting = false,
     errors = {},
+    avatarPreview = '',
     submitLabel = 'Update User',
     submittingLabel = 'Updating...',
 }) {
@@ -24,6 +25,43 @@ export default function EditForm({
 
             <form onSubmit={onSubmit}>
                 <CardContent className="space-y-6 pt-6">
+                    <div className="space-y-3">
+                        <Label htmlFor="edit-user-avatar">Avatar</Label>
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md border bg-muted">
+                                {avatarPreview ? (
+                                    <img src={avatarPreview} alt="Avatar preview" className="h-full w-full object-cover" />
+                                ) : (
+                                    <div className="flex h-full w-full items-center justify-center text-xs text-muted-foreground">No Image</div>
+                                )}
+                            </div>
+                            <div className="flex-1 space-y-2">
+                                <Input
+                                    id="edit-user-avatar"
+                                    name="avatar"
+                                    type="file"
+                                    accept="image/png,image/jpeg,image/jpg,image/webp"
+                                    className="sr-only"
+                                    onChange={onChange}
+                                    disabled={isSubmitting}
+                                />
+                                <div className="flex flex-wrap items-center gap-3">
+                                    <Button
+                                        asChild
+                                        variant="outline"
+                                        size="sm"
+                                        className={isSubmitting ? 'pointer-events-none opacity-50' : ''}
+                                    >
+                                        <label htmlFor="edit-user-avatar">Choose File</label>
+                                    </Button>
+                                    <p className="text-sm text-muted-foreground">{form.avatar?.name || 'No file chosen'}</p>
+                                </div>
+                                <p className="text-xs text-muted-foreground">Accepted formats: PNG, JPG, JPEG, WEBP.</p>
+                            </div>
+                        </div>
+                        {errors.avatar && <p className="text-xs text-destructive">{errors.avatar[0]}</p>}
+                    </div>
+
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <div className="space-y-2">
                             <Label htmlFor="edit-user-name">User Name</Label>

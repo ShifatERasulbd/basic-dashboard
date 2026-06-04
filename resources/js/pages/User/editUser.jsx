@@ -12,6 +12,8 @@ const initialForm = {
     company_name: '',
     email: '',
     phone_number: '',
+    avatar: null,
+    avatar_preview: '',
     password: '',
     c_password: '',
 };
@@ -49,6 +51,8 @@ export default function EditUser() {
                         company_name: user?.company_name || '',
                         email: user?.email || '',
                         phone_number: user?.phone_number || '',
+                        avatar: null,
+                        avatar_preview: user?.avatar || '',
                         password: '',
                         c_password: '',
                     });
@@ -72,8 +76,14 @@ export default function EditUser() {
     }, [id]);
 
     const handleChange = (event) => {
-        const { name, value } = event.target;
-        setForm((previous) => ({ ...previous, [name]: value }));
+        const { name, value, files } = event.target;
+        if (name === 'avatar') {
+            const file = files?.[0] || null;
+            const preview = file ? URL.createObjectURL(file) : (form.avatar_preview || '');
+            setForm((previous) => ({ ...previous, avatar: file, avatar_preview: preview }));
+        } else {
+            setForm((previous) => ({ ...previous, [name]: value }));
+        }
         setErrors((previous) => {
             if (!previous[name]) return previous;
             const next = { ...previous };
@@ -100,6 +110,7 @@ export default function EditUser() {
                 company_name: form.company_name.trim(),
                 email: form.email.trim(),
                 phone_number: form.phone_number.trim(),
+                avatar: form.avatar,
                 password: form.password,
                 c_password: form.c_password,
             };
@@ -137,6 +148,7 @@ export default function EditUser() {
                 onCancel={() => navigate('/users')}
                 isSubmitting={isSubmitting}
                 errors={errors}
+                avatarPreview={form.avatar_preview}
                 submitLabel="Update User"
                 submittingLabel="Updating..."
             />
