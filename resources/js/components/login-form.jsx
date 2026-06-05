@@ -116,9 +116,9 @@ export function LoginForm() {
                     <div className="grid gap-2">
                         <div className="flex items-center justify-between gap-3">
                             <Label htmlFor="password">Password</Label>
-                            <a href="#" className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
+                            <Link to="/forgot-password" className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
                                 Forgot your password?
-                            </a>
+                            </Link>
                         </div>
                         <Input
                             id="password"

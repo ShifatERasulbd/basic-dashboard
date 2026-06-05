@@ -1,6 +1,8 @@
 import React, { Suspense, lazy } from 'react'
+import { ForgotPasswordForm } from '@/components/forgotPassword';
 import { LoginForm } from '@/components/login-form';
 import { RegisterForm } from '@/components/register-form';
+import { ResetPasswordForm } from '@/components/resetPassword';
 import { Toaster } from '@/components/ui/sonner';
 import { AppProvider } from '@/context/AppContext';
 import AppLayout from '@/layouts/AppLayout';
@@ -71,6 +73,24 @@ export default function App() {
                             element={
                                 <AuthScreen>
                                     <RegisterForm />
+                                </AuthScreen>
+                            }
+                        />
+
+                        <Route
+                            path="/forgot-password"
+                            element={
+                                <AuthScreen>
+                                    <ForgotPasswordForm />
+                                </AuthScreen>
+                            }
+                        />
+
+                        <Route
+                            path="/reset-password/:token"
+                            element={
+                                <AuthScreen>
+                                    <ResetPasswordForm />
                                 </AuthScreen>
                             }
                         />
